@@ -91,6 +91,7 @@ function startOpening() {
     start.hidden = false;
     start.disabled = false;
     start.textContent = 'Спробувати ще раз';
+    caption.classList.remove('sr-only');
     caption.textContent = 'Відео не вдалося відтворити. Спробуй ще раз або пропусти вступ.';
   }
   opening.querySelector('.opening-skip').addEventListener('click', () => finish(true));
@@ -101,7 +102,7 @@ function startOpening() {
     clearTimeout(watchdog);
     opening.classList.add('is-playing');
     start.hidden = true;
-    caption.textContent = 'Настю, це для тебе.';
+    caption.textContent = '';
   });
   video.addEventListener('timeupdate', () => {
     if (!finished && Number.isFinite(video.duration) && video.duration > 0) {
@@ -114,6 +115,7 @@ function startOpening() {
   start.addEventListener('click', () => {
     if (finished) return;
     start.disabled = true;
+    caption.classList.add('sr-only');
     caption.textContent = 'Завантажуємо запрошення…';
     if (video.error) video.load();
     video.muted = false;

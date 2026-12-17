@@ -813,3 +813,5 @@ body.is-opening { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .opening-screen.is-playing .opening-progress { visibility: hidden; }
 }
+
+.opening-screen.is-playing .opening-actions { display: none; }
