@@ -801,3 +801,15 @@ body.is-opening { overflow: hidden; }
   .opening-screen, .opening-progress span { transition: none; }
   .opening-progress { visibility: hidden; }
 }
+
+/* The invitation starts on a tap so mobile browsers can play its sound. */
+.opening-actions { display: grid; justify-items: center; gap: 10px; }
+.opening-start[hidden] { display: none; }
+.opening-progress { visibility: hidden; }
+.opening-screen.is-playing .opening-progress { visibility: visible; }
+@media (max-height: 550px) and (orientation: landscape) {
+  .opening-actions { grid-area: caption; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opening-screen.is-playing .opening-progress { visibility: hidden; }
+}

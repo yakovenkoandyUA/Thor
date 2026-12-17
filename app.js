@@ -62,16 +62,16 @@ function startOpening() {
   if (!opening) return;
   const shell = document.querySelector('.game-shell');
   const video = opening.querySelector('.opening-video');
+  const start = opening.querySelector('.opening-start');
+  const caption = opening.querySelector('.opening-caption');
   const progress = opening.querySelector('.opening-progress span');
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   let finished = false;
-  let fallbackTimer;
-  const watchdog = setTimeout(finish, 15000);
+  let watchdog;
   function finish(fromSkip = false) {
     if (finished) return;
     finished = true;
     clearTimeout(watchdog);
-    clearTimeout(fallbackTimer);
     video?.pause();
     opening.classList.add('is-leaving');
     shell.inert = false;
@@ -83,19 +83,25 @@ function startOpening() {
       if (fromSkip) game.querySelector('.launch-button')?.focus({ preventScroll: true });
     }, reducedMotion ? 0 : 350);
   }
+  function retry() {
+    if (finished) return;
+    clearTimeout(watchdog);
+    video.pause();
+    opening.classList.remove('is-playing');
+    start.hidden = false;
+    start.disabled = false;
+    start.textContent = 'Спробувати ще раз';
+    caption.textContent = 'Відео не вдалося відтворити. Спробуй ще раз або пропусти вступ.';
+  }
   opening.querySelector('.opening-skip').addEventListener('click', () => finish(true));
   opening.addEventListener('keydown', event => { if (event.key === 'Escape') finish(true); });
-  // Never download or autoplay motion when the visitor asks for less of it.
-  if (reducedMotion || !video) {
-    fallbackTimer = setTimeout(finish, 1400);
-    return;
-  }
-  // A slow connection, blocked autoplay or failed video must not block the game.
-  fallbackTimer = setTimeout(finish, 6000);
+  if (!video) { finish(); return; }
   video.addEventListener('playing', () => {
     if (finished) { video.pause(); return; }
-    clearTimeout(fallbackTimer);
+    clearTimeout(watchdog);
     opening.classList.add('is-playing');
+    start.hidden = true;
+    caption.textContent = 'Настю, це для тебе.';
   });
   video.addEventListener('timeupdate', () => {
     if (!finished && Number.isFinite(video.duration) && video.duration > 0) {
@@ -103,13 +109,18 @@ function startOpening() {
     }
   });
   video.addEventListener('ended', () => finish());
-  video.addEventListener('error', () => finish());
-  video.muted = true;
-  video.src = assetUrl('opening.mp4');
-  try {
-    const playback = video.play();
-    playback?.catch(() => { if (!finished) finish(); });
-  } catch { finish(); }
+  video.addEventListener('error', retry);
+  video.src = assetUrl('opening-birthday-v1.mp4');
+  start.addEventListener('click', () => {
+    if (finished) return;
+    start.disabled = true;
+    caption.textContent = 'Завантажуємо запрошення…';
+    if (video.error) video.load();
+    video.muted = false;
+    video.volume = 1;
+    watchdog = setTimeout(retry, 20000);
+    try { video.play()?.catch(retry); } catch { retry(); }
+  });
 }
 async function warmImages(files) {
   for (const file of files) if (!warmedImages.has(file) && !imageQueue.includes(file)) imageQueue.push(file);

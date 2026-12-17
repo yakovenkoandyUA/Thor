@@ -8,12 +8,12 @@
   <meta name="description" content="Невелика пригода про великого кота, двох тюленів і ваші спогади.">
   <title>Указ Верховного Тора</title>
   <link rel="icon" href="data:,">
-  <link rel="preload" as="image" href="assets/opening-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/opening-birthday-poster.webp" fetchpriority="high">
   <link rel="stylesheet" href="vendor/fonts.css">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="theme.css?v=birthday-1">
   <script src="vendor/lucide.min.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=birthday-1" defer></script>
 </head>
 <body class="is-opening">
   <section class="opening-screen" id="opening" aria-label="Вступна сцена з Тором і Фібі">
@@ -21,10 +21,10 @@
     <div class="opening-inner">
       <div class="opening-heading"><p class="opening-eyebrow">Особисте запрошення</p><h1>Тор і Фібі</h1></div>
       <div class="opening-stage" aria-hidden="true">
-        <img class="opening-poster" src="assets/opening-poster.webp" alt="" width="768" height="768" fetchpriority="high" decoding="async">
-        <video class="opening-video" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+        <img class="opening-poster" src="assets/opening-birthday-poster.webp" alt="" width="720" height="1280" fetchpriority="high" decoding="async">
+        <video class="opening-video" playsinline preload="metadata" disablepictureinpicture aria-hidden="true"></video>
       </div>
-      <p class="opening-caption" role="status">Настю, на тебе вже чекають.</p>
+      <div class="opening-actions"><p class="opening-caption" role="status">Настю, на тебе вже чекають. Увімкни звук і відкрий запрошення.</p><button class="primary opening-start" type="button">Відкрити указ</button></div>
       <div class="opening-progress" aria-hidden="true"><span></span></div>
     </div>
   </section>
